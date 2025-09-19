@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurador de Food Trucks - Bread & Butter</title>
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>🚚 Configurador de Food Trucks</h1>
+        <p>Diseña y personaliza tu Food Truck perfecto con nuestro configurador visual</p>
+        
+        <!-- Botón de administración -->
+        <div class="header-admin">
+            <a href="/admin" class="btn btn-admin" target="_blank">
+                ⚙️ Panel de Administración
+            </a>
+        </div>
+    </header>
+
+    <!-- Contenedor principal -->
+    <div class="main-container">
+        <!-- Panel izquierdo: Selector y equipamientos -->
+        <aside class="sidebar">
+            <!-- Selector de Food Truck -->
+            <div id="foodtruck-selector" class="foodtruck-selector">
+                <h3>Seleccionar Food Truck</h3>
+                <div class="foodtruck-grid">
+                    <!-- Los food trucks se cargan dinámicamente -->
+                </div>
+                
+                <!-- Botón de confirmar (inicialmente oculto) -->
+                <div id="confirm-truck-container" class="confirm-container" style="display: none;">
+                    <button id="confirm-truck-btn" class="btn btn-success">
+                        ✅ Confirmar Food Truck
+                    </button>
+                </div>
+                
+                <!-- Vista minimizada (inicialmente oculta) -->
+                <div id="minimized-truck-view" class="minimized-truck-view" style="display: none;">
+                    <div class="selected-truck-info">
+                        <div class="truck-mini-icon">🚚</div>
+                        <div class="truck-mini-details">
+                            <div class="truck-mini-name"></div>
+                            <div class="truck-mini-dimensions"></div>
+                        </div>
+                        <button id="change-truck-btn" class="btn btn-secondary btn-small">
+                            🔄 Cambiar
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Panel de personalización (inicialmente oculto) -->
+                <div id="custom-truck-panel" class="custom-truck-panel" style="display: none;">
+                    <h4>🎨 Personalizar Food Truck</h4>
+                    
+                    <form id="custom-truck-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="custom-length">Longitud (m):</label>
+                                <input type="number" id="custom-length" class="form-control" min="3" max="12" step="0.1" value="5.0">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="custom-width">Ancho (m):</label>
+                                <input type="number" id="custom-width" class="form-control" min="1.8" max="3.5" step="0.1" value="2.4">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="custom-height">Alto (m):</label>
+                                <input type="number" id="custom-height" class="form-control" min="2.0" max="4.0" step="0.1" value="2.8">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="custom-radius">Radio esquinas (m):</label>
+                                <input type="number" id="custom-radius" class="form-control" min="0" max="1.5" step="0.05" value="0.15">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="custom-axles">Número de ejes:</label>
+                            <select id="custom-axles" class="form-control">
+                                <option value="1">1 Eje</option>
+                                <option value="2" selected>2 Ejes</option>
+                                <option value="3">3 Ejes</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="custom-weight">Peso base (kg):</label>
+                            <input type="number" id="custom-weight" class="form-control" min="500" max="5000" step="50" value="1200">
+                        </div>
+                        
+                        <div class="custom-truck-preview">
+                            <h5>Vista Previa:</h5>
+                            <div id="custom-preview" class="custom-preview-box">
+                                <div class="preview-truck"></div>
+                                <div class="preview-info">
+                                    <span class="preview-dimensions">5.0m × 2.4m × 2.8m</span>
+                                    <span class="preview-details">2 ejes, radio 0.15m</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                ✨ Crear Food Truck Personalizado
+                            </button>
+                            <button type="button" id="cancel-custom" class="btn btn-secondary">
+                                ❌ Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Lista de equipamientos -->
+            <div class="equipment-section">
+                <h3>🔧 Equipamientos</h3>
+                <div id="equipment-list" class="equipment-list">
+                    <!-- Los equipamientos se cargan dinámicamente -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Área central: Canvas de visualización -->
+        <main class="canvas-container">
+            <div class="canvas-header">
+                <h2 class="canvas-title">Selecciona un Food Truck</h2>
+                <div class="canvas-controls">
+                    <!-- Controles principales -->
+                    <div class="main-controls">
+                        <button id="save-configuration" class="btn btn-success" title="Guardar configuración">
+                            💾 Guardar
+                        </button>
+                        <button id="load-configuration" class="btn btn-primary" title="Cargar configuración">
+                            📁 Cargar
+                        </button>
+                        <button id="clear-canvas" class="btn btn-danger" title="Limpiar canvas">
+                            🗑️ Limpiar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canvas de visualización del Food Truck -->
+            <div id="foodtruck-canvas" class="foodtruck-canvas">
+                <div class="foodtruck-outline" style="display: none;"></div>
+                
+                <!-- Indicaciones para el usuario -->
+                <div class="canvas-instructions" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #7f8c8d; font-size: 1.1rem;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🚚</div>
+                    <p>Selecciona un Food Truck para comenzar</p>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">Luego arrastra los equipamientos desde el panel izquierdo</p>
+                </div>
+            </div>
+
+            <!-- Controles de zoom debajo del canvas -->
+            <div class="canvas-footer">
+                <div class="zoom-controls">
+                    <button id="zoom-out" class="btn btn-secondary btn-zoom" title="Alejar (-)">
+                        🔍➖
+                    </button>
+                    <span id="zoom-level" class="zoom-indicator">100%</span>
+                    <button id="zoom-in" class="btn btn-secondary btn-zoom" title="Acercar (+)">
+                        🔍➕
+                    </button>
+                    <button id="zoom-fit" class="btn btn-secondary btn-zoom" title="Ajustar al canvas">
+                        📐
+                    </button>
+                </div>
+            </div>
+
+            <!-- Información adicional -->
+            <div class="canvas-info" style="margin-top: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 8px; font-size: 0.9rem; color: #6c757d;">
+                <p><strong>💡 Cómo usar:</strong></p>
+                <ul style="margin: 0.5rem 0; padding-left: 1.5rem;">
+                    <li>Selecciona un modelo de Food Truck y confírmalo</li>
+                    <li><strong>Zoom:</strong> 🔍➕🔍➖ botones, Ctrl+rueda, o teclas +/-/0</li>
+                    <li>Arrastra equipamientos desde el panel izquierdo al canvas</li>
+                    <li>Haz clic en un equipamiento para ver sus propiedades</li>
+                    <li>Usa zoom alto para posicionamiento preciso</li>
+                </ul>
+            </div>
+        </main>
+
+        <!-- Panel derecho: Lista de equipamientos y costos -->
+        <aside class="properties-panel">
+            <div id="equipment-list-panel">
+                <h3>📦 Equipamientos en el Food Truck</h3>
+                <div id="equipment-inventory" class="equipment-inventory">
+                    <p class="no-equipment">No hay equipamientos agregados</p>
+                </div>
+            </div>
+
+            <!-- Resumen de costos -->
+            <div class="cost-section" style="margin-top: 2rem;">
+                <h3>Resumen de Costos</h3>
+                <div id="cost-summary" class="cost-summary">
+                    <div class="cost-item">
+                        <span>Equipamientos:</span>
+                        <span>0</span>
+                    </div>
+                    <div class="cost-item">
+                        <span>Costo equipamiento:</span>
+                        <span>€0</span>
+                    </div>
+                    <div class="cost-item">
+                        <span>Instalación (est.):</span>
+                        <span>€0</span>
+                    </div>
+                    <div class="cost-item cost-total">
+                        <span>Total estimado:</span>
+                        <span>€0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Información del proyecto -->
+            <div class="project-info" style="margin-top: 2rem; padding: 1rem; background: #e8f4f8; border-radius: 8px; border-left: 4px solid #3498db;">
+                <h4 style="color: #2c3e50; margin-bottom: 0.5rem;">📋 Información del Proyecto</h4>
+                <p style="font-size: 0.9rem; color: #5a6c7d; margin: 0;">
+                    Configurador desarrollado para Bread & Butter 1.0<br>
+                    Versión: 1.0.0<br>
+                    <span style="font-size: 0.8rem; color: #95a5a6;">Desarrollado con Python 3.13 + Flask</span>
+                </p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Modal de confirmación personalizado -->
+    <div id="delete-confirmation-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚠️ Confirmar Eliminación</h3>
+            </div>
+            <div class="modal-body">
+                <p id="delete-confirmation-message">¿Estás seguro de que quieres eliminar este equipamiento?</p>
+                <div class="equipment-preview" id="delete-equipment-preview">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel-delete" class="btn btn-secondary">
+                    ❌ Cancelar
+                </button>
+                <button id="confirm-delete" class="btn btn-danger">
+                    🗑️ Eliminar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

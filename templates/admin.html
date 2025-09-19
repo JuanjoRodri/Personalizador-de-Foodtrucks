@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Food Trucks</title>
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>⚙️ Panel de Administración</h1>
+        <p>Gestiona modelos de camiones, equipamientos y configuraciones</p>
+        <div class="header-actions">
+            <a href="/" class="btn btn-secondary">🏠 Volver al Configurador</a>
+        </div>
+    </header>
+
+    <!-- Navegación de administración -->
+    <nav class="admin-nav">
+        <button class="nav-btn active" data-section="trucks">🚚 Modelos de Camiones</button>
+        <button class="nav-btn" data-section="equipment-types">📂 Tipos de Equipamiento</button>
+        <button class="nav-btn" data-section="equipment-variants">⚙️ Variantes de Equipamiento</button>
+        <button class="nav-btn" data-section="projects">📋 Proyectos</button>
+        <button class="nav-btn" data-section="materials">🧱 Materiales</button>
+        <button class="nav-btn" data-section="settings">⚙️ Configuración</button>
+    </nav>
+
+    <!-- Contenedor principal -->
+    <div class="admin-container">
+        
+        <!-- Sección: Modelos de Camiones -->
+        <section id="trucks-section" class="admin-section active">
+            <div class="section-header">
+                <h2>🚚 Modelos de Camiones</h2>
+                <button id="add-truck-btn" class="btn btn-primary">➕ Agregar Modelo</button>
+            </div>
+            
+            <div class="data-table-container">
+                <table id="trucks-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Dimensiones</th>
+                            <th>Peso Base</th>
+                            <th>Ejes</th>
+                            <th>Radio Esquinas</th>
+                            <th>Precio</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Se carga dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sección: Tipos de Equipamiento -->
+        <section id="equipment-types-section" class="admin-section">
+            <div class="section-header">
+                <h2>📂 Tipos de Equipamiento</h2>
+                <button id="add-equipment-type-btn" class="btn btn-primary">➕ Agregar Tipo</button>
+            </div>
+            
+            <div class="data-table-container">
+                <table id="equipment-types-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Emoji</th>
+                            <th>Nombre</th>
+                            <th>Color</th>
+                            <th>Precio Final</th>
+                            <th>Margen (%)</th>
+                            <th>Proveedor</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Se carga dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sección: Variantes de Equipamiento -->
+        <section id="equipment-variants-section" class="admin-section">
+            <div class="section-header">
+                <h2>⚙️ Variantes de Equipamiento</h2>
+                <button id="add-variant-btn" class="btn btn-primary">➕ Agregar Variante</button>
+            </div>
+            
+            <div class="data-table-container">
+                <table id="variants-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Tipo</th>
+                            <th>Dimensiones</th>
+                            <th>Peso</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Se carga dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sección: Proyectos -->
+        <section id="projects-section" class="admin-section">
+            <div class="section-header">
+                <h2>📋 Proyectos</h2>
+                <button id="add-project-btn" class="btn btn-primary">➕ Nuevo Proyecto</button>
+            </div>
+            
+            <div class="data-table-container">
+                <table id="projects-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Modelo Camión</th>
+                            <th>Equipamientos</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Se carga dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sección: Materiales -->
+        <section id="materials-section" class="admin-section">
+            <div class="section-header">
+                <h2>🧱 Materiales</h2>
+                <button id="add-material-btn" class="btn btn-primary">➕ Agregar Material</button>
+            </div>
+            
+            <div class="data-table-container">
+                <table id="materials-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Precio/Unidad</th>
+                            <th>Unidad</th>
+                            <th>Proveedor</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Se carga dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sección: Configuración -->
+        <section id="settings-section" class="admin-section">
+            <div class="section-header">
+                <h2>⚙️ Configuración de Precios</h2>
+                <button id="add-setting-btn" class="btn btn-primary">➕ Nueva Configuración</button>
+            </div>
+            
+            <div class="data-table-container">
+                <table id="settings-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Configuración</th>
+                            <th>Valor</th>
+                            <th>Descripción</th>
+                            <th>Última Actualización</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Se carga dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal para edición -->
+    <div id="edit-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Editar Item</h3>
+                <button id="close-modal" class="close-btn">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-form">
+                    <!-- El contenido se genera dinámicamente -->
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="save-changes" class="btn btn-primary">💾 Guardar Cambios</button>
+                <button type="button" id="cancel-edit" class="btn btn-secondary">❌ Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/admin_simple.js') }}"></script>
+</body>
+</html>
